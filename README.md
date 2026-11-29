@@ -4,9 +4,7 @@
 
 **Authors:**  
 Ahmed Mahmoud Bahgat Mohamed Abdelmoula  
-Mahamadou Massaman Traore  
-
-**Contact:** ahmedabdelmoula567@gmail.com  
+Mahamadou Massaman Traore   
 
 **Department of Computer Engineering, Istanbul Arel University**
 
