@@ -1,32 +1,100 @@
-# PlantVillage Checkpoint 2 – MobileNetV3-Small + Brightness Augmentation
+# Robust Plant Disease Classification under Illumination Changes
 
-**Project:** Robust Plant Disease Classification under Illumination Changes  
-**Team:** Ahmed Mahmoud Bahgat Mohamed Abdelmoula ; Mahamadou Massaman Traore   
-**Course:** LCEN360 Neural Network (Deep Learning) – Fall 2026
+**LCEN360 Neural Network (Deep Learning) - Fall 2026 - Project Paper (Checkpoint 2)**
 
-This notebook continues from Checkpoint 1.  
-We keep the same cleaned data and the same frozen train / validation / test splits.  
+**Authors:**  
+Ahmed Mahmoud Bahgat Mohamed Abdelmoula  
+Mahamadou Massaman Traore   
 
-In this checkpoint we:
-1. Add a short Exploratory Data Analysis (EDA)
-2. Train two MobileNetV3-Small models that are identical except for one thing:
-   - **E1** = no brightness augmentation (baseline)
-   - **E2** = with brightness augmentation (range 0.65 – 1.35)
-3. Compare them on the clean test set and under different brightness levels
-4. Show learning curves, confusion matrices, and a simple inference demo
+**Department of Computer Engineering, Istanbul Arel University**
 
-## Code and data
+**Project track:** B - Model Understanding and Improvement  
 
-The same two checkpoints and the three manifest files (`manifest_train_v2.csv`, `manifest_val_v2.csv`, `manifest_test_v2.csv`) are available in our public GitHub repository:  
-https://github.com/Mahamadou-M-Traore/Mahamadou-M-Traore-RoBusT-PLANT-DISEASE-CLASSIFICATION-UNDER-ILLUMINATION-CHANGES
+**Report stage:** Checkpoint 2 | Version 2.0 | Updated: 28 November 2026
 
-The image data are not stored there (see Section 4.5 of the paper). The notebook downloads them from the source.
+---
 
-## Training time
+## Overview
 
-- **E1:** about 3 min
-- **E2:** about 4 min
+This repository contains the checkpoints, data manifests and supporting files for a controlled ablation study on tomato leaf disease classification under brightness changes.
 
-This is for 5 epochs. It is about 36 s per epoch for E1 and about 48 s per epoch for E2, on average.
+We compare two ImageNet-pretrained MobileNetV3-Small models trained on the same frozen PlantVillage tomato split (10 classes):
 
-**Before running:** Runtime → Change runtime type → T4 GPU (if available), then Runtime → Run all.
+- **E1** (baseline): random horizontal/vertical flips only  
+- **E2** (candidate): same flips + random brightness augmentation in [0.65, 1.35]
+
+On the clean test set both models reach ~99.3% macro-F1. Under synthetic brightness multipliers 0.50 and 1.50, E2 improves average macro-F1 by **+0.1462** relative to E1 while showing no loss on clean images.
+
+---
+
+## Repository Contents
+
+| File / folder | Description |
+|---------------|-------------|
+| `E1_mobilenet_best.pth` | Best checkpoint of the baseline model (no brightness aug.) |
+| `E2_mobilenet_best.pth` | Best checkpoint of the candidate model (with brightness aug.) |
+| `manifest_train_v2.csv` | Frozen training split (11 605 images) |
+| `manifest_val_v2.csv` | Frozen validation split (2 903 images) |
+| `manifest_test_v2.csv` | Frozen held-out test split (3 639 images) |
+| `E1_vs_E2_comparison.csv` | Summary comparison table (produced by the notebook) |
+
+The PlantVillage image archive is **not** redistributed. The Colab notebook downloads it directly from the upstream Hugging Face source.
+
+---
+
+## Colab Notebook
+
+Full experiment notebook (viewable / runnable):
+
+https://colab.research.google.com/drive/13mPaN8tt-hojDkgNBWIFPzHs5e5g9IjP?usp=sharing
+
+The notebook:
+1. Downloads and audits the data (SHA-256 exact-duplicate removal)
+2. Builds the frozen stratified + grouped splits (seed 2026)
+3. Trains E1 and E2 under identical settings (AdamW, cosine schedule, 5 epochs, batch 64)
+4. Evaluates clean test performance and brightness stress test (factors 0.50 / 0.75 / 1.00 / 1.25 / 1.50)
+5. Produces learning curves, confusion matrices, error analysis and a simple inference demo
+
+---
+
+## Key Results (single seed 2026)
+
+| Metric | E1 (no brightness) | E2 (brightness 0.65–1.35) | Δ |
+|--------|--------------------|---------------------------|---|
+| Clean test macro-F1 | 0.9926 | 0.9933 | +0.0007 |
+| Avg. macro-F1 at factors 0.50 & 1.50 | 0.8374 | 0.9837 | **+0.1462** |
+
+Success criterion from Checkpoint 1 (+0.03 extreme-brightness macro-F1 with ≤ 0.02 clean loss) is met in this run.
+
+---
+
+## Limitations (honest)
+
+- Single training seed (second paired seed planned for the final report)
+- Brightness changes are synthetic multiplicative factors, not real field lighting
+- Possible same-leaf leakage not detectable by SHA-256 (near-duplicate / perceptual-hash check pending)
+- Gamma stress tests and per-class robustness under brightness not yet evaluated
+
+---
+
+## Citation / Upstream Data
+
+PlantVillage colour images (tomato subset) via Hugging Face:  
+https://huggingface.co/datasets/mohanty/PlantVillage
+
+Please respect the upstream license terms before any redistribution of the images.
+
+---
+
+## Team Contributions (Checkpoint 2)
+
+- **Ahmed Mahmoud Bahgat Mohamed Abdelmoula** — Data pipeline, SHA-256 audit, training & evaluation of E1/E2, brightness stress tests, error analysis, inference demo, numerical verification.
+- **Mahamadou Massaman Traore** — GitHub repository, report structure and text, pipeline / architecture / learning-curve figures, training-time verification.
+
+ChatGPT was used as an assistance tool to understand and debug selected code sections; every suggestion was independently reviewed and adapted by the team members listed above.
+
+---
+
+## License / Reuse
+
+Code and experiment artefacts in this repository may be used for academic purposes with attribution. Image data remain under the original PlantVillage / Hugging Face terms.
