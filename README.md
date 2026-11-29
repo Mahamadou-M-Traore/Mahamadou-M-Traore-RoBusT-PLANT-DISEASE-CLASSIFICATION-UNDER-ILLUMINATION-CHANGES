@@ -8,7 +8,7 @@ Mahamadou Massaman Traore
 
 **Department of Computer Engineering, Istanbul Arel University**
 
-**Project track:** B — Model Understanding and Improvement  
+**Project track:** B - Model Understanding and Improvement  
 
 **Report stage:** Checkpoint 2 | Version 2.0 | Updated: 28 November 2026
 
