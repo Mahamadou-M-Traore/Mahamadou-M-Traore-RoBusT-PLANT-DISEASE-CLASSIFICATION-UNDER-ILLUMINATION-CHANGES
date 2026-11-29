@@ -1,6 +1,6 @@
 # Robust Plant Disease Classification under Illumination Changes
 
-**LCEN360 Neural Network (Deep Learning) — Fall 2026 — Project Paper (Checkpoint 2)**
+**LCEN360 Neural Network (Deep Learning) - Fall 2026 - Project Paper (Checkpoint 2)**
 
 **Authors:**  
 Ahmed Mahmoud Bahgat Mohamed Abdelmoula  
